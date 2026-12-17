@@ -1,0 +1,66 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Keep this in sync with NEXT_PUBLIC_ADMIN_EMAIL in .env.local.
+    // The custom claim is preferred; the email check lets the console work without a service account.
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'sarthaknavale40@gmail.com'
+      );
+    }
+
+    function isPublished() {
+      return resource.data.status == 'published';
+    }
+
+    match /trips/{id} {
+      allow read: if isPublished() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /stays/{id} {
+      allow read: if isPublished() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /rentals/{id} {
+      allow read: if isPublished() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /reviews/{id} {
+      allow read: if resource.data.status == 'approved' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /media/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /enquiries/{id} {
+      allow create: if request.resource.data.status == 'new';
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /bookings/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /notifications/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    match /fcmTokens/{id} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

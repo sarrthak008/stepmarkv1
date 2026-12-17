@@ -1,0 +1,65 @@
+export const homeCopy = {
+  heroTitle: "Go further, feel more",
+  heroTagline: "Treks, rides, safaris and stays — planned with care, remembered forever.",
+  searchTitle: "Find your next adventure",
+  newlyAdded: "Newly added",
+  upcoming: "Upcoming",
+  trendingTitle: "Trending packages",
+  trendingSubtitle: "Travellers are booking these right now.",
+  offersTitle: "Special offers",
+  offersSubtitle: "Great trips, better prices — for a limited time.",
+  calendarTitle: "Upcoming departures",
+  calendarSubtitle: "Pick a date and join a group.",
+  destinationsTitle: "Popular destinations",
+  destinationsSubtitle: "Places our travellers love most.",
+  whyTitle: "Why travel with StepMark",
+  whySubtitle: "Small details that make a big difference.",
+  reviewsTitle: "Loved by travellers",
+  reviewsSubtitle: "Real stories from the people we travel with.",
+  servicesTitle: "More ways to travel",
+  servicesSubtitle: "Stays and wheels for every kind of trip.",
+  ctaTitle: "Plan your next adventure",
+  ctaSubtitle: "Tell us what you have in mind. We'll make it happen.",
+} as const;
+
+export const whyPoints = [
+  {
+    icon: "RiCompass3Line",
+    title: "Expert local guides",
+    text: "Guides who know every trail, turn and story.",
+    metric: 120,
+    suffix: "+",
+    metricLabel: "guided trips",
+  },
+  {
+    icon: "RiShieldCheckLine",
+    title: "Safety first",
+    text: "Permits, insurance and verified equipment on every trip.",
+    metric: 98,
+    suffix: "%",
+    metricLabel: "safety rated",
+  },
+  {
+    icon: "RiTeamLine",
+    title: "Small groups",
+    text: "Personal attention, not crowded buses.",
+    metric: 12,
+    suffix: "k",
+    metricLabel: "happy travellers",
+  },
+  {
+    icon: "RiHandHeartLine",
+    title: "Local partners",
+    text: "Homestays, cabs and guides from the regions we visit.",
+    metric: 45,
+    suffix: "+",
+    metricLabel: "local partners",
+  },
+] as const;
+
+export const popularDestinations = [
+  { name: "Sahyadri ranges", image: "/images/destination.jpg", href: "/trips/trekking/sahyadri-trekking" },
+  { name: "Himalayas", image: "/images/hero.jpg", href: "/trips/trekking/himalayan-trekking" },
+  { name: "Wild India", image: "/images/destination.jpg", href: "/trips/wildlife-safari" },
+  { name: "Maharashtra coast", image: "/images/hero.jpg", href: "/trips/tours/maharashtra-tours" },
+] as const;

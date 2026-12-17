@@ -1,0 +1,9 @@
+.next
+node_modules
+public
+functions/lib
+playwright-report
+test-results
+package-lock.json
+DESIGN.md
+MASTER_PROMPT.md
