@@ -1,5 +1,5 @@
 export const homeCopy = {
-  heroTitle: "Go further, feel more",
+  heroTitle: "Step out , make memories",
   heroTagline: "Treks, rides, safaris and stays — planned with care, remembered forever.",
   searchTitle: "Find your next adventure",
   newlyAdded: "Newly added",

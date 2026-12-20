@@ -50,6 +50,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Reviews", href: "/review" },
       { label: "FAQ", href: "/faq" },
       { label: "Admin", href: "/admin" },
+      { label: "Developer", href: "#developer" },
     ],
   },
   {

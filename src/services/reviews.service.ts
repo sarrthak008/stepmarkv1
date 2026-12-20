@@ -16,6 +16,7 @@ export const normalizeReview = (id: string, data: Record<string, unknown>): Revi
   id,
   userId: (data.userId as string | null) ?? null,
   tripId: (data.tripId as string | null) ?? null,
+  tripSlug: (data.tripSlug as string | null) ?? null,
   bookingId: (data.bookingId as string | null) ?? null,
   bookingReference: (data.bookingReference as string | null) ?? null,
   rating: Number(data.rating ?? 0),

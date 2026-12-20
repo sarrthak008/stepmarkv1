@@ -34,10 +34,18 @@ export const TripCard = ({ trip, priority = false }: { trip: Trip; priority?: bo
             className="theme-image object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.04]"
           />
         </Link>
-        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-          <span className="chip bg-[var(--nav-bg)] text-label backdrop-blur">{typeLabel}</span>
+        <div className="absolute inset-x-3 top-3 flex items-start justify-end gap-2">
+          <span className={`chip bg-[var(--nav-bg)] text-label backdrop-blur ${trip.heroPinned ? "me-10" : ""}`}>{typeLabel}</span>
           <WishlistButton id={trip.id} title={trip.title} />
         </div>
+        {trip.heroPinned && (
+          <div className="absolute start-3 top-3 z-10">
+            <span className="inline-flex items-center gap-1 rounded-md border border-black/10 bg-white/92 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1f2933] shadow-sm backdrop-blur">
+              <Icon name="RiPushpin2Fill" size={12} className="text-[#6b7280]" />
+              Pinned
+            </span>
+          </div>
+        )}
         <div className="absolute bottom-3 start-3 flex flex-wrap gap-2">
           {soldOut && <span className="chip bg-bg-tertiary text-label-tertiary">Sold out</span>}
           {fewSeats && <span className="chip bg-warning/10 text-warning">Few seats left</span>}

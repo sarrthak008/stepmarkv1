@@ -4,6 +4,7 @@ export type Review = {
   id: string;
   userId: string | null;
   tripId: string | null;
+  tripSlug: string | null;
   bookingId: string | null;
   bookingReference: string | null;
   rating: number;

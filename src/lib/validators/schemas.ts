@@ -13,6 +13,8 @@ export const enquirySchema = z.object({
   touristType: z.enum(touristTypes),
   interestedIn: z.enum(interestedOptions),
   interestedId: z.string().max(120).optional(),
+  interestedLabel: z.string().trim().max(160).optional(),
+  aadhaarNumber: z.string().trim().max(14).optional(),
   preferredLocation: z.string().trim().max(160).optional(),
   checkIn: z.string().max(40).optional(),
   checkOut: z.string().max(40).optional(),
@@ -25,6 +27,19 @@ export const enquirySchema = z.object({
   budgetPerPerson: z.coerce.number().int().min(0).max(10000000).optional(),
   specialRequirements: z.string().trim().max(1000).optional(),
   honeypot: z.string().max(0, "Spam detected.").optional(),
+  submissionId: z.string().trim().regex(/^[A-Za-z0-9_-]{8,64}$/).optional(),
+}).superRefine((value, ctx) => {
+  const aadhaar = value.aadhaarNumber?.trim();
+  if (value.touristType === "indian" || aadhaar) {
+    const result = validateAadhaar(aadhaar ?? "");
+    if (!result.valid) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["aadhaarNumber"],
+        message: result.error ?? "Enter a valid Aadhaar number.",
+      });
+    }
+  }
 });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;
@@ -62,9 +77,11 @@ export const reviewSchema = z.object({
   title: z.string().trim().min(3, "Add a short title.").max(120),
   text: z.string().trim().min(10, "Tell us a little more about your trip.").max(2000),
   tripId: z.string().optional(),
+  tripSlug: z.string().max(160).optional(),
   bookingReference: z.string().optional(),
   name: z.string().trim().min(2).max(100),
   photoUrl: z.string().max(500).optional(),
+  submissionId: z.string().trim().regex(/^[A-Za-z0-9_-]{8,64}$/).optional(),
 });
 
 export type ReviewInput = z.infer<typeof reviewSchema>;

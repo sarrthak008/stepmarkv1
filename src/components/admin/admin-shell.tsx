@@ -28,7 +28,7 @@ export const AdminShell = ({
   return (
     <AdminGuard>
       <div className="min-h-[70dvh] bg-bg-secondary">
-        <div className="container-admin grid gap-6 py-6 pb-24 lg:grid-cols-[220px_1fr] lg:pb-8">
+        <div className="container-admin grid gap-6 py-6 pb-16 lg:grid-cols-[220px_1fr] lg:pb-8">
           <aside className="surface-card hidden h-fit p-3 lg:block">
             <div className="px-3 pb-3 pt-2">
               <p className="text-[13px] font-semibold tracking-tight text-label">StepMark</p>
@@ -90,22 +90,23 @@ export const AdminShell = ({
         <nav
           className="fixed inset-x-0 bottom-0 z-[90] border-t border-separator bg-bg/95 backdrop-blur lg:hidden"
           aria-label="Admin navigation"
-          style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}
+          style={{ paddingBottom: "max(6px, env(safe-area-inset-bottom))" }}
         >
-          <div className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-2 pt-2">
+          <div className="mx-auto grid max-w-lg grid-cols-8 gap-0.5 px-1 pt-1.5">
             {adminNav.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-label={item.label}
+                  title={item.label}
                   className={cn(
-                    "flex min-w-0 flex-col items-center gap-1 rounded-md px-1 py-2 text-[11px] font-medium",
-                    active ? "bg-bg-tertiary text-label" : "text-label-tertiary",
+                    "grid aspect-square min-w-0 place-items-center rounded-md transition-colors",
+                    active ? "bg-label text-bg" : "text-label-secondary hover:bg-bg-tertiary hover:text-label",
                   )}
                 >
-                  <Icon name={item.icon} size={20} className={active ? "text-label" : "text-label-secondary"} />
-                  <span className="truncate w-full text-center">{item.label.replace("Cars & cabs", "Cars")}</span>
+                  <Icon name={item.icon} size={18} />
                 </Link>
               );
             })}

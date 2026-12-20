@@ -59,6 +59,7 @@ const emptyTrip = (id: string): Trip => ({
   status: "draft",
   isTrending: false,
   isFeatured: false,
+  heroPinned: false,
   offer: null,
   ratingAvg: 0,
   ratingCount: 0,
@@ -213,6 +214,11 @@ export const getTrendingTrips = async (count = 8): Promise<Trip[]> => {
   return [...trips.filter((trip) => trip.isTrending), ...trips]
     .filter((trip, index, list) => list.findIndex((item) => item.id === trip.id) === index)
     .slice(0, count);
+};
+
+export const getPinnedTrips = async (count = 8): Promise<Trip[]> => {
+  const trips = await getTrips({ sort: "newest" });
+  return trips.filter((trip) => trip.heroPinned).slice(0, count);
 };
 
 export const getOfferTrips = async (count = 8): Promise<Trip[]> => {

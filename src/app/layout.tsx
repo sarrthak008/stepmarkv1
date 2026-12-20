@@ -11,6 +11,7 @@ import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { ToastHost } from "@/components/ui/toast";
 import { SearchPalette } from "@/components/layout/search-palette";
 import { EnquirySheet } from "@/components/forms/enquiry-sheet";
+import { DevPanel } from "@/components/dev/dev-panel";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               {children}
               <SearchPalette />
               <EnquirySheet />
+              <DevPanel />
               <ToastHost />
             </SmoothScroll>
           </ThemeProvider>

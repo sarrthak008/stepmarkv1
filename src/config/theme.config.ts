@@ -28,6 +28,25 @@ export const theme = {
     light: "#FFFFFF",
     dark: "#0B0B0B",
   },
+  // Hero-only sky palette (the only allowed gradient surface).
+  sky: {
+    light: {
+      top: "#6FB7F2",
+      mid: "#A9D4F5",
+      bottom: "#E8F2FB",
+      cloudStroke: "rgba(255,255,255,0.85)",
+      cloudFill: "rgba(255,255,255,0.85)",
+      flightLine: "rgba(255,255,255,0.75)",
+    },
+    dark: {
+      top: "#0B1B3A",
+      mid: "#12264A",
+      bottom: "#1A2F5A",
+      cloudStroke: "rgba(255,255,255,0.25)",
+      cloudFill: "rgba(255,255,255,0.08)",
+      flightLine: "rgba(255,255,255,0.30)",
+    },
+  },
 } as const;
 
 // StepMark uses a monochrome (black & white) palette.

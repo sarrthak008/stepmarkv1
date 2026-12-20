@@ -17,6 +17,7 @@ export const EnquirySheet = () => {
           defaults={{
             interestedIn: enquiryContext.interestedIn,
             interestedId: enquiryContext.interestedId,
+            interestedLabel: enquiryContext.name,
           }}
         />
       </div>

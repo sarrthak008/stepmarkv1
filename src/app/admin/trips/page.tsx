@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Input, Select, Textarea } from "@/components/ui/input";
 import { Icon } from "@/components/ui/icon";
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
+import { ReviewQr } from "@/components/admin/review-qr";
 
 const blank = (): Partial<Trip> => ({
   title: "",
@@ -35,6 +36,7 @@ const blank = (): Partial<Trip> => ({
   status: "published",
   isTrending: false,
   isFeatured: false,
+  heroPinned: false,
 });
 
 const parseLines = (value: string): string[] =>
@@ -213,6 +215,7 @@ export default function AdminTripsPage() {
             <Checkbox id="trip-published" label="Published (visible on website)" checked={editing.status === "published"} onChange={(value) => setEditing({ ...editing, status: value ? "published" : "draft" })} />
             <Checkbox id="trip-trending" label="Trending" checked={Boolean(editing.isTrending)} onChange={(value) => setEditing({ ...editing, isTrending: value })} />
             <Checkbox id="trip-featured" label="Featured" checked={Boolean(editing.isFeatured)} onChange={(value) => setEditing({ ...editing, isFeatured: value })} />
+            <Checkbox id="trip-hero-pinned" label="Pin on homepage hero" checked={Boolean(editing.heroPinned)} onChange={(value) => setEditing({ ...editing, heroPinned: value })} />
           </div>
 
           <div className="flex gap-3">
@@ -225,19 +228,25 @@ export default function AdminTripsPage() {
       <div className="overflow-hidden rounded-md border border-separator">
         <table className="w-full text-left text-caption">
           <thead className="bg-bg-secondary text-label-secondary">
-            <tr><th className="p-4">Title</th><th className="p-4">Type</th><th className="p-4">Status</th><th className="p-4">Actions</th></tr>
+            <tr><th className="p-4">Title</th><th className="p-4">Type</th><th className="p-4">Status</th><th className="p-4">Review QR</th><th className="p-4">Actions</th></tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={4} className="p-6 text-center text-label-tertiary">Loading…</td></tr>
+              <tr><td colSpan={5} className="p-6 text-center text-label-tertiary">Loading…</td></tr>
             ) : items.length === 0 ? (
-              <tr><td colSpan={4} className="p-6 text-center text-label-tertiary">No trips yet. Add your first trip.</td></tr>
+              <tr><td colSpan={5} className="p-6 text-center text-label-tertiary">No trips yet. Add your first trip.</td></tr>
             ) : (
               items.map((trip) => (
                 <tr key={trip.id} className="border-t border-separator">
                   <td className="p-4 text-headline">{trip.title}</td>
                   <td className="p-4">{trip.typeId}{trip.subTypeId ? ` / ${trip.subTypeId}` : ""}</td>
-                  <td className="p-4">{trip.status}</td>
+                  <td className="p-4">
+                    <span>{trip.status}</span>
+                    {trip.heroPinned && <span className="ms-2 rounded-md bg-bg-tertiary px-2 py-0.5 text-[11px] text-label-secondary">hero</span>}
+                  </td>
+                  <td className="p-4">
+                    <ReviewQr slug={trip.slug} size={72} />
+                  </td>
                   <td className="p-4">
                     <div className="flex gap-2">
                       <Button variant="plain" size="sm" onClick={() => setEditing({ ...trip })}>Edit</Button>

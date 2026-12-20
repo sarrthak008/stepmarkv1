@@ -63,6 +63,7 @@ export type Trip = {
   status: TripStatus;
   isTrending: boolean;
   isFeatured: boolean;
+  heroPinned: boolean;
   offer: TripOffer | null;
   ratingAvg: number;
   ratingCount: number;

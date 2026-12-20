@@ -32,7 +32,15 @@ service cloud.firestore {
 
     match /reviews/{id} {
       allow read: if resource.data.status == 'approved' || isAdmin();
-      allow write: if isAdmin();
+      allow create: if request.resource.data.status == 'pending'
+                    && request.resource.data.rating is int
+                    && request.resource.data.rating >= 1
+                    && request.resource.data.rating <= 5
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() >= 2
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() >= 10;
+      allow update, delete: if isAdmin();
     }
 
     match /media/{id} {

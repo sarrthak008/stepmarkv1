@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { brand } from "@/config/brand.config";
 import { contact, whatsappLink } from "@/config/contact.config";
@@ -15,8 +17,15 @@ const socialLabels: Record<keyof typeof brand.social, string> = {
 };
 
 export const Footer = () => (
-  <footer className="bg-bg-secondary">
-    <div className="container-page py-16">
+  <footer className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_42%,#E3F1FB_68%,#BFDDF5_88%,#8DC5F0_100%)] [[data-theme=dark]_&]:bg-[linear-gradient(180deg,#000000_0%,#000000_42%,#07122A_72%,#0F2347_100%)]">
+    {/* Soft blurry glows at the bottom (decorative) */}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-64">
+      <div className="absolute -bottom-20 left-[6%] h-56 w-80 rounded-full bg-white/60 blur-3xl [[data-theme=dark]_&]:bg-white/5" />
+      <div className="absolute -bottom-24 right-[8%] h-64 w-96 rounded-full bg-[#5BA3E2]/30 blur-3xl [[data-theme=dark]_&]:bg-[#5BA3E2]/15" />
+      <div className="absolute -bottom-16 left-1/2 h-44 w-96 -translate-x-1/2 rounded-full bg-[#F7DFC8]/45 blur-3xl [[data-theme=dark]_&]:bg-[#F7DFC8]/5" />
+    </div>
+
+    <div className="container-page relative py-16">
       <div className="grid gap-12 lg:grid-cols-[1.2fr_3fr]">
         <div>
           <Logo />
@@ -45,7 +54,7 @@ export const Footer = () => (
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={socialLabels[key]}
-                  className="grid size-10 place-items-center rounded-md bg-bg-tertiary text-label-secondary hover:text-label"
+                  className="grid size-10 place-items-center rounded-md bg-bg-tertiary text-label-secondary transition-colors hover:text-label"
                 >
                   <Icon name="RiLink" size={18} />
                 </a>
@@ -60,9 +69,19 @@ export const Footer = () => (
               <ul className="flex flex-col gap-3">
                 {column.links.map((link) => (
                   <li key={link.href + link.label}>
-                    <Link href={link.href} className="text-caption text-label-secondary hover:text-label">
-                      {link.label}
-                    </Link>
+                    {link.href === "#developer" ? (
+                      <button
+                        type="button"
+                        onClick={() => window.dispatchEvent(new Event("stepmark:open-dev-panel"))}
+                        className="text-caption text-label-secondary hover:text-label"
+                      >
+                        {link.label}
+                      </button>
+                    ) : (
+                      <Link href={link.href} className="text-caption text-label-secondary hover:text-label">
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -71,7 +90,8 @@ export const Footer = () => (
         </div>
       </div>
 
-      <div className="mt-12 flex flex-col gap-3 border-t border-separator pt-6 text-footnote text-label-tertiary md:flex-row md:items-center md:justify-between">
+      {/* Bottom bar sits on the sky-blue part, so its text is a bit darker for contrast */}
+      <div className="mt-12 flex flex-col gap-3 border-t border-[#2f495c]/15 pt-6 text-footnote text-[#2f495c] md:flex-row md:items-center md:justify-between [[data-theme=dark]_&]:border-white/10 [[data-theme=dark]_&]:text-label-tertiary">
         <p>
           © {new Date().getFullYear()} {brand.name}. All rights reserved.
         </p>

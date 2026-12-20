@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { sileo } from "sileo";
 import { deleteReview, setReviewStatus } from "@/services/admin-content.service";
 import { getAllReviews, updateReview } from "@/services/reviews.service";
@@ -142,7 +143,18 @@ export default function AdminReviewsPage() {
                 </span>
               </div>
 
-              <h3 className="mt-4 text-headline">{review.title}</h3>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <h3 className="text-headline">{review.title}</h3>
+                {review.tripSlug && (
+                  <Link
+                    href={`/review/${review.tripSlug}`}
+                    target="_blank"
+                    className="inline-flex items-center gap-1 rounded-md border border-separator px-2 py-1 text-[11px] text-label-secondary hover:text-label"
+                  >
+                    <Icon name="RiStarLine" size={12} /> Review page
+                  </Link>
+                )}
+              </div>
               <p className="mt-1 text-callout text-label-secondary">{review.text}</p>
 
               {review.reply && (

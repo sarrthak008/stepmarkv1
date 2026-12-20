@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { defaultAppSettings } from "@/config/settings.config";
+import { getAppSettings } from "@/services/settings.service";
 
 export async function GET() {
-  // Public settings endpoint: returns safe defaults. Admin writes go through server actions/admin flows.
-  return NextResponse.json(defaultAppSettings);
+  // Public settings endpoint: safe merged settings for site behaviour/appearance.
+  return NextResponse.json(await getAppSettings());
 }

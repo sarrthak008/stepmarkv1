@@ -69,6 +69,12 @@ export type AppSettings = {
     address: string;
     hours: string;
   };
+  search: {
+    debounceMs: number;
+    maxResults: number;
+    closeOnSelect: boolean;
+    showTripTypes: boolean;
+  };
   bookingRules: {
     maxSeatsPerBooking: number;
     holdTimeMinutes: number;
@@ -147,6 +153,12 @@ export const defaultAppSettings: AppSettings = {
     email: contact.email,
     address: contact.address,
     hours: contact.workingHours,
+  },
+  search: {
+    debounceMs: 300,
+    maxResults: 6,
+    closeOnSelect: true,
+    showTripTypes: true,
   },
   bookingRules: {
     maxSeatsPerBooking: 10,
@@ -339,6 +351,43 @@ export const settingsGroups: SettingGroup[] = [
       { id: "email", title: "Email", icon: "RiMailLine", kind: "text", key: "contact.email" },
       { id: "address", title: "Address", icon: "RiMapPin2Line", kind: "text", key: "contact.address" },
       { id: "hours", title: "Working hours", icon: "RiTimeLine", kind: "text", key: "contact.hours" },
+    ],
+  },
+  {
+    id: "search",
+    title: "Search",
+    description: "Debounce, result limits and keyboard behaviour.",
+    icon: "RiSearchLine",
+    rows: [
+      {
+        id: "debounceMs",
+        title: "Typing delay (ms)",
+        description: "Wait after the last keystroke before searching. 100–2000 ms.",
+        icon: "RiTimerLine",
+        kind: "number",
+        key: "search.debounceMs",
+      },
+      {
+        id: "maxResults",
+        title: "Results per section",
+        icon: "RiListCheck",
+        kind: "number",
+        key: "search.maxResults",
+      },
+      {
+        id: "closeOnSelect",
+        title: "Close after opening a result",
+        icon: "RiCloseLine",
+        kind: "toggle",
+        key: "search.closeOnSelect",
+      },
+      {
+        id: "showTripTypes",
+        title: "Show matching trip types",
+        icon: "RiCompass3Line",
+        kind: "toggle",
+        key: "search.showTripTypes",
+      },
     ],
   },
   {

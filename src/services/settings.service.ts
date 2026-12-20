@@ -27,6 +27,7 @@ export const getAppSettings = async (): Promise<AppSettings> => {
         events: { ...defaultAppSettings.notifications.events, ...stored.notifications?.events },
       },
       contact: { ...defaultAppSettings.contact, ...stored.contact },
+      search: { ...defaultAppSettings.search, ...stored.search },
       bookingRules: { ...defaultAppSettings.bookingRules, ...stored.bookingRules },
       reviews: { ...defaultAppSettings.reviews, ...stored.reviews },
       seo: { ...defaultAppSettings.seo, ...stored.seo },

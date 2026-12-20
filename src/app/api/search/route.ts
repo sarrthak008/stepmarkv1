@@ -6,7 +6,10 @@ import { getStays } from "@/services/stays.service";
 import { getRentals } from "@/services/rentals.service";
 
 export async function GET(request: Request) {
-  const q = new URL(request.url).searchParams.get("q")?.trim() ?? "";
+  const params = new URL(request.url).searchParams;
+  const q = params.get("q")?.trim() ?? "";
+  const requestedMax = Number(params.get("max") ?? 6);
+  const max = Number.isFinite(requestedMax) ? Math.max(1, Math.min(12, Math.round(requestedMax))) : 6;
   if (!q) return NextResponse.json({ results: [] });
 
   const db = getDb();
@@ -29,27 +32,27 @@ export async function GET(request: Request) {
   }
 
   const [trips, stays, rentals] = await Promise.all([
-    getTrips({ search: q, maxResults: 6 }),
+    getTrips({ search: q, maxResults: max }),
     getStays({ search: q }),
     getRentals({ search: q }),
   ]);
 
   const results = [
-    ...trips.slice(0, 6).map((trip) => ({
+    ...trips.slice(0, max).map((trip) => ({
       id: `trip-${trip.id}`,
       title: trip.title,
       subtitle: trip.location || "Trip",
       href: `/trip/${trip.slug}`,
       kind: "trip" as const,
     })),
-    ...stays.slice(0, 4).map((stay) => ({
+    ...stays.slice(0, max).map((stay) => ({
       id: `stay-${stay.id}`,
       title: stay.name,
       subtitle: stay.location || "Stay",
       href: `/stays/${stay.slug}`,
       kind: "stay" as const,
     })),
-    ...rentals.slice(0, 4).map((rental) => ({
+    ...rentals.slice(0, max).map((rental) => ({
       id: `rental-${rental.id}`,
       title: rental.name,
       subtitle: rental.location || "Car & cab",

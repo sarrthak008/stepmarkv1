@@ -5,9 +5,9 @@ Adventure travel website built with Next.js (App Router), TypeScript, Tailwind C
 ## What’s included
 
 - Public site: home, trips listing/filtering, trip type/subtype pages, trip detail pages, stays, rentals, reviews, about, contact, enquiry, FAQ, legal pages
-- Admin console: Google sign-in, trips/plans/batches, stays & rooms, cars & cabs, review moderation, reusable image gallery
+- Admin console: Google sign-in, trips/plans/batches, stays & rooms, cars & cabs, enquiries, review moderation, reusable image gallery, settings, per-trip review QR codes
 - Account placeholders: login, wishlist, my bookings, profile
-- APIs: enquiry submission, trip recommendations, search, media upload, settings/booking/token placeholders
+- APIs: enquiry submission, public review submission, trip recommendations, debounced search, media upload, settings/booking/token placeholders
 - SEO: metadata helpers, JSON-LD, sitemap, robots, web manifest
 - Design system: monochrome (black/white) tokens with 4–7px corner radii
 
@@ -48,7 +48,7 @@ NEXT_PUBLIC_ADMIN_EMAIL="you@gmail.com"
 
 3. Restart the dev server (env changes need a restart).
 4. Open `/admin` (also linked in the footer) and choose **Continue with Google**.
-5. Use `/admin/dashboard` to add trips, stays, cars/cabs, manage enquiries, moderate reviews, manage the shared gallery and edit site settings. The dashboard shows a publishing-health check; search and public pages need public Firestore reads.
+5. Use `/admin/dashboard` to add trips, stays, cars/cabs, manage enquiries, moderate reviews, manage the shared gallery and edit site settings. Pin trips from the trips list to show them in the swipeable home hero; each trip row has a QR code and review link to share with travellers. The dashboard shows a publishing-health check; search and public pages need public Firestore reads.
 6. For production, grant the same email an admin claim and deploy the included rules:
 
 ```bash
@@ -57,9 +57,9 @@ npm run make-admin -- you@gmail.com
 firebase deploy --only firestore:rules
 ```
 
-**Publishing:** save content with **Published** enabled; it appears on the public Trips / Stays / Rentals pages. Drafts stay hidden. Images are uploaded to Cloudinary and indexed in Firestore so they can be reused from the gallery. The home hero and trip strip use published featured/trending trips; the Settings page controls which homepage sections appear and how many trips the hero shows.
+**Publishing:** save content with **Published** enabled; it appears on the public Trips / Stays / Rentals pages. Drafts stay hidden. Images are uploaded to Cloudinary and indexed in Firestore so they can be reused from the gallery. The home hero shows only trips pinned by an admin and is swipeable; the trip strip uses published featured/trending trips. The Settings page controls which homepage sections appear, how many trips the hero shows and the public search delay/result limit.
 
-> The client-side email check protects the UI. `firestore.rules` only exposes published content to visitors and allows writes for the configured admin email or an `admin` custom claim. If you change `NEXT_PUBLIC_ADMIN_EMAIL`, update the email in `firestore.rules` too. If Firebase Console still shows denied reads, paste `firestore.rules` there and publish — that is required for added trips and search results to appear on the public site.
+> The client-side email check protects the UI. `firestore.rules` only exposes published content to visitors, allows pending review creation from the public review form and allows other writes for the configured admin email or an `admin` custom claim. If you change `NEXT_PUBLIC_ADMIN_EMAIL`, update the email in `firestore.rules` too. If Firebase Console still shows denied reads or public review submissions fail, paste `firestore.rules` there and publish — that is required for added trips, search results and review submissions to work on the public site.
 
 ## Scripts
 

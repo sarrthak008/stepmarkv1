@@ -224,6 +224,12 @@ export default async function TripDetailPage({ params }: Props) {
                 >
                   Enquire now
                 </EnquiryTrigger>
+                <Link
+                  href={`/review/${trip.slug}`}
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-separator bg-bg text-[13px] font-medium text-label transition-colors hover:bg-bg-secondary"
+                >
+                  <Icon name="RiStarLine" size={15} /> Review this trip
+                </Link>
                 <p className="text-center text-footnote text-label-tertiary">
                   No payment needed. We’ll confirm dates and availability.
                 </p>

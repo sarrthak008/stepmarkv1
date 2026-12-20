@@ -22,6 +22,21 @@ Every component must use the tokens here. Do not invent colors, sizes or easings
 Defined as CSS variables in `src/styles/tokens.css` and mirrored in `src/config/theme.config.ts`.
 Light is `:root`, dark is `[data-theme="dark"]`. Theme can be `light`, `dark` or `system`.
 
+### 2.0 Hero sky (the one allowed gradient)
+
+The home hero is the **only** surface allowed to use gradients. It uses a soft vertical sky gradient plus inline SVG cloud/flight artwork (`src/components/motion/SkyBackground.tsx`) and fades into the page background.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--sky-top` | `#6FB7F2` | `#0B1B3A` | hero sky top |
+| `--sky-mid` | `#A9D4F5` | `#12264A` | hero sky middle |
+| `--sky-bottom` | `#E8F2FB` | `#1A2F5A` | hero sky bottom / fade |
+| `--cloud-stroke` | `rgba(255,255,255,0.85)` | `rgba(255,255,255,0.25)` | outline clouds / flight contrast |
+| `--cloud-fill` | `rgba(255,255,255,0.85)` | `rgba(255,255,255,0.08)` | soft clouds |
+| `--flight-line` | `rgba(255,255,255,0.75)` | `rgba(255,255,255,0.30)` | dashed path lines |
+
+Rules: no other page/section/component gradients. The hero gradient must fade to `--bg` at the bottom so content transitions cleanly into the page.
+
 ### 2.1 Neutrals
 
 | Token | Light | Dark | Use |

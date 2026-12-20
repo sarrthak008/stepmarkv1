@@ -14,8 +14,8 @@ export const HeroStrip = ({ newlyAdded, upcoming }: { newlyAdded: Trip[]; upcomi
   const trips = tab === "new" ? newlyAdded : upcoming;
 
   return (
-    <div className="mt-8">
-      <div className="mb-4 flex justify-center gap-2">
+    <div className="mt-0">
+      <div className="mb-5 flex items-center justify-center gap-2">
         {([
           { label: homeCopy.newlyAdded, value: "new" as const },
           { label: homeCopy.upcoming, value: "upcoming" as const },
@@ -26,7 +26,11 @@ export const HeroStrip = ({ newlyAdded, upcoming }: { newlyAdded: Trip[]; upcomi
               key={option.value}
               type="button"
               onClick={() => setTab(option.value)}
-              className={`rounded-md border px-4 py-2 text-[13px] font-medium transition-colors ${active ? "border-white bg-white text-black" : "border-white/30 bg-black/20 text-white hover:bg-black/35"}`}
+              className={`rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-200 ${
+                active
+                  ? "bg-[#1F2933] text-white shadow-sm dark:bg-[#F5F5F7] dark:text-[#111111]"
+                  : "bg-transparent text-label-secondary hover:bg-black/5 hover:text-label dark:hover:bg-white/8"
+              }`}
             >
               {option.label}
             </button>
@@ -34,7 +38,7 @@ export const HeroStrip = ({ newlyAdded, upcoming }: { newlyAdded: Trip[]; upcomi
         })}
       </div>
       {trips.length === 0 ? (
-        <p className="text-center text-[14px] text-white/85">
+        <p className="py-8 text-center text-[14px] text-label-secondary">
           New departures are being added. Check back soon.
         </p>
       ) : (

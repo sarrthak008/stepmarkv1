@@ -12,6 +12,22 @@ import { getEnquiries, updateEnquiry, type Enquiry } from "@/services/enquiries.
 type Status = Enquiry["status"];
 const statuses: Status[] = ["new", "contacted", "converted", "closed"];
 
+const interestLabels: Record<string, string> = {
+  trip: "Trip",
+  stay: "Stay",
+  rental: "Car / cab",
+  custom: "Custom plan",
+};
+
+const interestHref = (item: Enquiry): string | null => {
+  const slug = item.interestedId?.trim() ?? "";
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
+  if (item.interestedIn === "trip") return `/trip/${slug}`;
+  if (item.interestedIn === "stay") return `/stays/${slug}`;
+  if (item.interestedIn === "rental") return `/rentals/${slug}`;
+  return null;
+};
+
 const statusStyles: Record<Status, string> = {
   new: "bg-label text-bg",
   contacted: "bg-bg-tertiary text-label",
@@ -78,7 +94,7 @@ export default function AdminEnquiriesPage() {
     .filter((item) => {
       const q = search.trim().toLowerCase();
       if (!q) return true;
-      return [item.fullName, item.mobile, item.email, item.reference, item.preferredLocation]
+      return [item.fullName, item.mobile, item.email, item.reference, item.preferredLocation, item.interestedLabel]
         .filter(Boolean)
         .join(" ")
         .toLowerCase()
@@ -139,7 +155,12 @@ export default function AdminEnquiriesPage() {
                         {item.status}
                       </span>
                     </span>
-                    <span className="text-[12px] text-label-secondary">{item.preferredLocation || item.interestedIn}</span>
+                    <span className="flex flex-wrap items-center gap-2 text-[12px] text-label-secondary">
+                      <span className="rounded-md bg-bg-tertiary px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-label">
+                        {interestLabels[item.interestedIn] ?? item.interestedIn}
+                      </span>
+                      {item.interestedLabel || item.preferredLocation || "General enquiry"}
+                    </span>
                     <span className="flex items-center justify-between gap-3 text-[11px] text-label-tertiary">
                       <span className="tabular">{item.reference}</span>
                       <span>{new Date(item.createdAt).toLocaleDateString("en-IN")}</span>
@@ -178,7 +199,10 @@ export default function AdminEnquiriesPage() {
               </div>
 
               <dl className="mt-5 grid gap-x-4 gap-y-3 text-[13px] sm:grid-cols-2">
-                <Detail label="Interested in" value={selected.interestedIn} />
+                <Detail label="Enquiry source" value={interestLabels[selected.interestedIn] ?? selected.interestedIn} />
+                <Detail label="Enquiring about" value={selected.interestedLabel || selected.interestedId || selected.preferredLocation || "General enquiry"} />
+                <Detail label="Specific ID" value={selected.interestedId || null} />
+                <Detail label="Aadhaar" value={selected.aadhaarNumber || null} />
                 <Detail label="Travellers" value={`${selected.adults} adults, ${selected.children} children`} />
                 <Detail label="Location" value={selected.preferredLocation} />
                 <Detail label="Dates" value={[selected.checkIn, selected.checkOut].filter(Boolean).join(" → ")} />
@@ -189,6 +213,18 @@ export default function AdminEnquiriesPage() {
                 <Detail label="Activities" value={selected.activities} />
                 <Detail label="Special requirements" value={selected.specialRequirements} className="sm:col-span-2" />
               </dl>
+
+              {interestHref(selected) && (
+                <a
+                  href={interestHref(selected)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex h-8 items-center gap-2 rounded-md border border-separator bg-bg px-3 text-[13px] text-label hover:bg-bg-secondary"
+                >
+                  <Icon name="RiArrowRightLine" size={14} />
+                  Open {selected.interestedLabel || "this item"} page
+                </a>
+              )}
 
               <div className="mt-5 border-t border-separator pt-4">
                 <p className="text-[13px] font-medium text-label">Update status</p>
