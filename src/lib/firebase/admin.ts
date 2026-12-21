@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
-import { getAuth, type Auth } from "firebase-admin/auth";
+import type { Auth } from "firebase-admin/auth";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
 
 let app: App | null = null;
@@ -34,7 +34,9 @@ export const getAdminDb = (): Firestore | null => {
   return adminApp ? getFirestore(adminApp) : null;
 };
 
-export const getAdminAuth = (): Auth | null => {
+export const getAdminAuth = async (): Promise<Auth | null> => {
   const adminApp = getAdminApp();
-  return adminApp ? getAuth(adminApp) : null;
+  if (!adminApp) return null;
+  const { getAuth } = await import("firebase-admin/auth");
+  return getAuth(adminApp);
 };

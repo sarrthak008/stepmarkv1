@@ -367,7 +367,17 @@ export function DevPanel() {
                 <h2 className="mt-1 text-[20px] font-semibold text-white">Site panel</h2>
                 <p className="mt-1 text-[12px] text-white/60">Right-click anywhere or use footer Developer link.</p>
               </div>
-              <button type="button" onClick={() => setOpen(false)} className="rounded-md border border-white/15 px-3 py-1.5 text-[12px] text-white hover:bg-white/10">Close</button>
+              <div className="flex items-start gap-3">
+                <div className="text-right">
+                  <p className="text-[18px] font-semibold tabular leading-none text-white">
+                    {new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                  </p>
+                  <p className="mt-1 text-[11px] text-white/50">
+                    {new Date(now).toLocaleDateString([], { weekday: "short", year: "numeric", month: "short", day: "numeric" })}
+                  </p>
+                </div>
+                <button type="button" onClick={() => setOpen(false)} className="rounded-md border border-white/15 px-3 py-1.5 text-[12px] text-white hover:bg-white/10">Close</button>
+              </div>
             </div>
 
             <div className="mt-4 space-y-5">

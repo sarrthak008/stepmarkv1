@@ -29,7 +29,7 @@ export async function GET() {
   let firebaseUsers: number | null = null;
   let firebaseError: string | null = null;
   try {
-    const auth = getAdminAuth();
+    const auth = await getAdminAuth();
     if (!auth) {
       firebaseError = "Firebase Admin is not configured.";
     } else {
