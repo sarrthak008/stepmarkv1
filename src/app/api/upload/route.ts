@@ -12,7 +12,11 @@ export async function POST(request: Request) {
   const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   if (!token) return NextResponse.json({ error: "Sign in to upload." }, { status: 401 });
   try {
-    const decoded = await getAdminAuth()!.verifyIdToken(token);
+    const auth = await getAdminAuth();
+    if (!auth) {
+      return NextResponse.json({ error: "Media upload is not configured." }, { status: 503 });
+    }
+    const decoded = await auth.verifyIdToken(token);
     if (!decoded.admin) return NextResponse.json({ error: "Admin access required." }, { status: 403 });
 
     const form = await request.formData();
