@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     }
     const decoded = await auth.verifyIdToken(token);
     if (!decoded.admin) return NextResponse.json({ error: "Admin access required." }, { status: 403 });
-
+ // update code
     const form = await request.formData();
     const file = form.get("file");
     const rawFolder = String(form.get("folder") ?? "trips");
