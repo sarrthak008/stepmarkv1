@@ -3,7 +3,7 @@ import { getAdminAuth, isAdminConfigured } from "@/lib/firebase/admin";
 import { isCloudinaryConfigured, uploadToCloudinary } from "@/lib/cloudinary";
 import { media, type UploadFolder } from "@/config/media.config";
 
-export const runtime = "nodejs";
+export const runtime = "nodejs"
 
 export async function POST(request: Request) {
   if (!isCloudinaryConfigured() || !isAdminConfigured()) {
